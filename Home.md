@@ -1,6 +1,5 @@
 
 # Class Week 3:
-* Product vision
-* Backlog
-* Domain Model Diagram
-* Mockups
+* [[(Week 3) Product Vision]]
+* [[(Week 3) Domain Model DIagram]]
+* [[(Week 3) Mockups]]
