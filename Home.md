@@ -1,1 +1,6 @@
-Welcome to the p1 wiki!
+
+# Class Week 3:
+* Product vision
+* Backlog
+* Domain Model Diagram
+* Mockups
