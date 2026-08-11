@@ -58,7 +58,7 @@ Las funcionalidades principales del producto incluyen:
 
 ---
 
-## Goals for Sprint 1
+> ## Goals for Sprint 1
 
 > Durante la primera iteración del proyecto se busca:
 > 
