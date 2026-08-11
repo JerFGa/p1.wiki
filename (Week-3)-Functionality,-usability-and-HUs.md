@@ -1,6 +1,6 @@
 # Requisitos del sistema
 
-## 1. Historias de usuario
+## Historias de usuario
 
 ### HU01 — Repetir consultas
 
