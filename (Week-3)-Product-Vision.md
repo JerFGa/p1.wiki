@@ -4,7 +4,7 @@
 
 ## Product Vision Statement
 
-El objetivo **FinSight AI** es desarrollar una plataforma web que permita realizar consultas sobre información del mercado financiero y facilitar la interpretación mediante el uso de la inteligencia artificial.
+El objetivo **FinSight AI** es desarrollar una plataforma que permita realizar consultas sobre información del mercado financiero y facilitar la interpretación mediante el uso de la inteligencia artificial.
 
 El sistema ofrece acceso a datos de empresas que cotizan en bolsa permitirá a los usuarios realizar consultas en lenguaje natural sobre dichas empresas, utilizando información obtenida de fuentes externas.
 
@@ -51,10 +51,10 @@ De esta manera, la plataforma busca hacer que la información bursátil sea más
 
 Las funcionalidades principales del producto incluyen:
 
-- Consulta de información del mercado financiero.
-- Visualización de información de empresas y acciones.
-- Consultas mediante un asistente basado en inteligencia artificial.
-- (Agreguen qué otras funcionalidades se ocurren).
+- análisis financiero y cuantitativo en demanda.
+- Consultas agénticas especificas al mercado.
+- Visualización de información empresarial y bursátil.
+- predicción local de mercados.
 
 ---
 
@@ -63,21 +63,12 @@ Las funcionalidades principales del producto incluyen:
 > Durante la primera iteración del proyecto se busca:
 > 
 > - Definir la visión del producto.
+> - Definir el marco de trabajo
+> - Conceptualización clara del pipeline
+> - Construir un dataset completo y limpio para entrenar los modelos
 > - Diseñar los mockups de la interfaz.
-> - Construir la estructura inicial del sistema.
-> - Implementar un prototipo básico de consulta de información financiera.
+> - Implementar un prototipo del modelo de ML relacionado a las predicciones.
 > - Integrar preliminarmente el asistente basado en IA.
-> - (Si tenemos otros objetivos, agréguelos porfa).
-
----
-
-## Scope
-
-La idea es que la primera versión tenga como objetivo demostrar el funcionamiento general de la aplicación mediante un prototipo funcional.
-
-En esta etapa…
-
-**(Acá no sé qué alcance se quiere, si quieren agregar o quitar algo).**
 
 ---
 
@@ -85,10 +76,7 @@ En esta etapa…
 
 El proyecto considera las siguientes restricciones:
 
-- Dependencia de fuentes externas de información financiera.
-- El sistema únicamente podrá realizar predicciones sobre las empresas incluidas en el universo de datos disponible.
-- Uso de (API o fuente de datos seleccionada por el equipo).
-- El sistema tendrá fines (educativos, demostrativos, académicos, etc.).
-- La información financiera no necesariamente será completamente en tiempo real
-- La plataforma no ejecutará operaciones bursátiles
-- El modelo tendrá un horizonte de predicción definido previamente por el equipo de desarrollo.
+- Requerimientos computacionales elevados para la ejecución.
+- uso de arquitectura mixta. Data-centric para el RAG, y microservicios para el resto.
+- Dependencia de fuentes externas de información financiera, APIs y demás dependencias del framework.
+- predicciones solo sobre empresas incluidas en el universo de datos disponible.
