@@ -285,3 +285,111 @@ El sistema deberá mostrar un mensaje cuando una búsqueda no produzca resultado
 
 El sistema deberá permitir consultar explicaciones básicas de términos financieros.
 
+
+---
+
+## 3. Requisitos de base de datos
+
+### DBR01 — Empresas
+
+El sistema deberá almacenar información básica de las empresas consultadas.
+
+### DBR02 — Símbolos bursátiles
+
+El sistema deberá almacenar el símbolo bursátil asociado a cada empresa.
+
+### DBR03 — Actualizaciones
+
+El sistema deberá almacenar la fecha de actualización de la información empresarial.
+
+### DBR04 — Consultas realizadas
+
+El sistema deberá registrar las consultas realizadas por los usuarios.
+
+### DBR05 — Relación consulta–empresa
+
+El sistema deberá asociar cada consulta realizada con la empresa consultada.
+
+---
+
+## 4. Requisitos funcionales
+
+### FR01 — Búsqueda de empresas
+
+El sistema deberá permitir buscar una empresa por su nombre o símbolo bursátil.
+
+### FR02 — Visualización de resultados de búsqueda
+
+El sistema deberá mostrar una lista de resultados que coincidan con la búsqueda realizada por el usuario.
+
+### FR03 — Selección de empresa
+
+El sistema deberá permitir seleccionar una empresa de la lista de resultados obtenidos.
+
+### FR04 — Información básica de la empresa
+
+El sistema deberá mostrar información básica de la empresa seleccionada.
+
+### FR05 — Precio actual de la acción
+
+El sistema deberá mostrar el precio actual de la acción de la empresa seleccionada.
+
+### FR06 — Información financiera reciente
+
+El sistema deberá mostrar información financiera reciente de la empresa seleccionada.
+
+### FR07 — Consulta histórica
+
+El sistema deberá permitir consultar información histórica de una empresa.
+
+### FR08 — Consulta mediante lenguaje natural
+
+El sistema deberá permitir realizar consultas utilizando lenguaje natural.
+
+### FR09 — Respuesta del asistente inteligente
+
+El sistema deberá generar una respuesta del asistente de inteligencia artificial a partir de la consulta realizada por el usuario.
+
+### FR10 — Presentación de respuestas
+
+El sistema deberá mostrar al usuario la respuesta generada por el asistente de inteligencia artificial.
+
+### FR11 — Consulta de múltiples empresas
+
+El sistema deberá permitir consultar información de diferentes empresas durante una misma sesión.
+
+### FR12 — Visualización del símbolo bursátil
+
+El sistema deberá mostrar el símbolo bursátil de la empresa seleccionada.
+
+### FR13 — Visualización del sector económico
+
+El sistema deberá mostrar el sector económico de la empresa seleccionada.
+
+### FR14 — Visualización de fecha de actualización
+
+El sistema deberá mostrar la fecha de actualización de la información financiera consultada.
+
+### FR15 — Acceso web
+
+El sistema deberá permitir el acceso mediante un navegador web.
+
+### FR16 — Organización de información
+
+El sistema deberá presentar la información financiera organizada por categorías.
+
+### FR17 — Nueva consulta
+
+El sistema deberá permitir realizar una nueva consulta después de mostrar una respuesta.
+
+### FR18 — Consulta directa al asistente
+
+El sistema deberá permitir consultar una empresa directamente desde el asistente inteligente.
+
+### FR19 — Mensaje sin resultados
+
+El sistema deberá mostrar un mensaje cuando una búsqueda no produzca resultados.
+
+### FR20 — Consulta de términos financieros
+
+El sistema deberá permitir consultar explicaciones básicas de términos financieros.
