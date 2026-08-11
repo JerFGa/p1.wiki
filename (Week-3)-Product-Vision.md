@@ -1,8 +1,6 @@
-# Product Vision
+## Product Vision
 
-## FinSight AI. Plataforma Inteligente de Análisis Financiero
-
----
+# FinSight AI. Plataforma Inteligente de Análisis Financiero
 
 ## Product Vision Statement
 
