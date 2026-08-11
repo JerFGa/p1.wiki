@@ -80,3 +80,13 @@ El proyecto considera las siguientes restricciones:
 - uso de arquitectura mixta. Data-centric para el RAG, y microservicios para el resto.
 - Dependencia de fuentes externas de información financiera, APIs y demás dependencias del framework.
 - predicciones solo sobre empresas incluidas en el universo de datos disponible.
+
+
+---
+## References
+
+The idea of the project came from [a broker training website](https://stockstotrade.com/) one of the team's member's dad used to learn and take information from trained experts
+
+of course, this would not be possible without the thorough documentation of [Microsoft's Qlib framework](https://qlib.readthedocs.io/en/latest/)
+
+other notable sources are [Yahoo Finance](https://finance.yahoo.com/), [Kaggle](https://www.kaggle.com/), [HuggingFace](https://huggingface.co/) and [StackOverflow](https://stackoverflow.com/questions)
