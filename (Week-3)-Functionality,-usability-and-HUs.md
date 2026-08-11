@@ -1,6 +1,6 @@
 ## Historias de usuario
 
-###HU01 — Crear cuenta
+### HU01 — Crear cuenta
 Como usuario nuevo, quiero registrarme en la plataforma, para poder utilizar las funcionalidades personalizadas del sistema.
 
 Criterios de aceptación
