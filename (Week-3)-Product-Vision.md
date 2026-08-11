@@ -60,14 +60,14 @@ Las funcionalidades principales del producto incluyen:
 
 ## Goals for Sprint 1
 
-Durante la primera iteración del proyecto se busca:
-
-- Definir la visión del producto.
-- Diseñar los mockups de la interfaz.
-- Construir la estructura inicial del sistema.
-- Implementar un prototipo básico de consulta de información financiera.
-- Integrar preliminarmente el asistente basado en IA.
-- (Si tenemos otros objetivos, agréguelos porfa).
+> Durante la primera iteración del proyecto se busca:
+> 
+> - Definir la visión del producto.
+> - Diseñar los mockups de la interfaz.
+> - Construir la estructura inicial del sistema.
+> - Implementar un prototipo básico de consulta de información financiera.
+> - Integrar preliminarmente el asistente basado en IA.
+> - (Si tenemos otros objetivos, agréguelos porfa).
 
 ---
 
