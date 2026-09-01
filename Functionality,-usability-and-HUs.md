@@ -1,287 +1,286 @@
-# Requisitos del sistema
+# System Requirements
 
-## Historias de usuario
+## User Stories
 
-### HU01 — Repetir consultas
+### HU01 — Repeat Queries
 
-**Como** usuario,  
-**quiero** realizar nuevas consultas después de recibir una respuesta,  
-**para** continuar explorando información financiera.
-
----
-
-### HU02 — Buscar una empresa
-
-**Como** usuario,  
-**quiero** buscar una empresa por nombre o símbolo bursátil,  
-**para** consultar su información financiera.
-
-#### Criterios de aceptación
-
-- El usuario puede escribir el nombre o símbolo bursátil de una empresa.
-- El sistema muestra las coincidencias encontradas.
-- El usuario puede seleccionar una empresa de los resultados.
-- El sistema muestra el perfil financiero de la empresa seleccionada.
+**As a** user,  
+**I want to** perform new queries after receiving a response,  
+**so that** I can continue exploring financial information.
 
 ---
 
-### HU03 — Consultar información financiera
+### HU02 — Search for a Company
 
-**Como** usuario,  
-**quiero** visualizar información financiera de una empresa,  
-**para** comprender su comportamiento histórico.
+**As a** user,  
+**I want to** search for a company by name or stock ticker,  
+**so that** I can view its financial information.
 
-#### Criterios de aceptación
+#### Acceptance Criteria
 
-- Se muestran los datos financieros disponibles.
-- Se muestran gráficos históricos cuando existan datos suficientes.
-- La información corresponde a la empresa seleccionada.
-- Los datos están acompañados por sus respectivas unidades y períodos.
-
----
-
-### HU04 — Realizar una pregunta en lenguaje natural
-
-**Como** usuario,  
-**quiero** realizar preguntas sobre una empresa utilizando lenguaje natural,  
-**para** obtener información sin tener que buscar manualmente entre múltiples indicadores.
-
-#### Ejemplo
-
-> ¿Cómo se ha comportado Apple durante los últimos seis meses?
+- The user can enter the name or stock ticker of a company.
+- The system displays the matching results.
+- The user can select a company from the results.
+- The system displays the financial profile of the selected company.
 
 ---
 
-### HU05 — Obtener una explicación mediante IA
+### HU03 — View Financial Information
 
-**Como** usuario,  
-**quiero** recibir una explicación sencilla de la información financiera,  
-**para** comprender mejor los datos presentados.
+**As a** user,  
+**I want to** view financial information about a company,  
+**so that** I can understand its historical performance.
 
----
+#### Acceptance Criteria
 
-### HU06 — Consultar una predicción
-
-**Como** usuario,  
-**quiero** consultar la predicción del modelo para una empresa,  
-**para** conocer la estimación generada por el sistema sobre su comportamiento futuro.
-
----
-
-### HU07 — Consultar el ranking
-
-**Como** usuario,  
-**quiero** visualizar un ranking de empresas según las predicciones del modelo,  
-**para** identificar cuáles presentan las predicciones más favorables.
+- Available financial data is displayed.
+- Historical charts are displayed when sufficient data is available.
+- The information corresponds to the selected company.
+- The data is accompanied by its respective units and periods.
 
 ---
 
-### HU08 — Comprender una predicción
+### HU04 — Ask a Question in Natural Language
 
-**Como** usuario,  
-**quiero** conocer los principales factores utilizados para contextualizar una predicción,  
-**para** entender mejor el resultado del modelo.
+**As a** user,  
+**I want to** ask questions about a company using natural language,  
+**so that** I can obtain information without having to manually search through multiple indicators.
 
----
+#### Example
 
-### HU09 — Consultar historial
-
-**Como** usuario registrado,  
-**quiero** consultar mis preguntas anteriores,  
-**para** recuperar análisis realizados previamente.
+> How has Apple performed over the last six months?
 
 ---
 
-### HU10 — Visualizar información gráficamente
+### HU05 — Get an AI-Powered Explanation
 
-**Como** usuario,  
-**quiero** visualizar los datos mediante gráficos,  
-**para** identificar tendencias y patrones de manera más sencilla que utilizando únicamente tablas.
-
----
-
-### HU11 — Recibir advertencias sobre las predicciones
-
-**Como** usuario,  
-**quiero** conocer las limitaciones de las predicciones,  
-**para** no interpretar los resultados del modelo como una garantía de rendimiento financiero.
+**As a** user,  
+**I want to** receive a simple explanation of financial information,  
+**so that** I can better understand the data presented.
 
 ---
 
-## 2. Requisitos de usabilidad
+### HU06 — Query a Prediction
 
-### RU01 — Interfaz intuitiva
+**As a** user,  
+**I want to** view the model's prediction for a company,  
+**so that** I can see the system's estimate of its future performance.
 
-La interfaz deberá permitir que un usuario pueda realizar una consulta financiera sin necesidad de conocimientos técnicos.
+---
 
-### RU02 — Navegación sencilla
+### HU07 — View the Ranking
 
-Las principales funcionalidades deberán estar disponibles desde el dashboard o mediante una navegación clara.
+**As a** user,  
+**I want to** view a ranking of companies based on the model's predictions,  
+**so that** I can identify which companies have the most favorable predictions.
 
-### RU03 — Lenguaje comprensible
+---
 
-La plataforma deberá evitar terminología excesivamente técnica cuando no sea necesaria.
+### HU08 — Understand a Prediction
 
-Cuando se utilicen conceptos financieros o cuantitativos, deberán poder explicarse mediante información contextual o mediante el asistente de IA.
+**As a** user,  
+**I want to** know the main factors used to contextualize a prediction,  
+**so that** I can better understand the model's result.
 
-### RU04 — Tiempo de respuesta
+---
 
-Las consultas comunes deberán producir una respuesta en un tiempo razonable, evitando que el usuario tenga que esperar innecesariamente.
+### HU09 — View Query History
 
-### RU05 — Retroalimentación del sistema
+**As a** registered user,  
+**I want to** view my previous questions,  
+**so that** I can retrieve analyses performed previously.
 
-Cuando una consulta esté siendo procesada, el sistema deberá indicar claramente que está trabajando en ella.
+---
 
-### RU06 — Manejo de errores
+### HU10 — Visualize Information Graphically
 
-Los errores deberán presentarse mediante mensajes comprensibles para el usuario.
+**As a** user,  
+**I want to** visualize data through charts,  
+**so that** I can identify trends and patterns more easily than by using tables alone.
 
-Por ejemplo, en lugar de mostrar `API_ERROR_502`, se deberá mostrar:
+---
 
-> No fue posible obtener la información de esta empresa en este momento. Intenta nuevamente más tarde.
+### HU11 — Receive Prediction Warnings
 
-### RU07 — Consistencia visual
+**As a** user,  
+**I want to** know the limitations of predictions,  
+**so that** I do not interpret the model's results as a guarantee of financial performance.
 
-Los botones, colores, gráficos, tablas y elementos de navegación deberán mantener un diseño consistente en toda la aplicación.
+---
 
-### RU08 — Diseño responsive
+## 2. Usability Requirements
 
-La plataforma deberá adaptarse a diferentes tamaños de pantalla, especialmente:
+### RU01 — Intuitive Interface
 
-- Computadores portátiles.
+The interface shall allow users to perform a financial query without requiring technical knowledge.
+
+### RU02 — Simple Navigation
+
+The main functionalities shall be accessible from the dashboard or through clear navigation.
+
+### RU03 — Understandable Language
+
+The platform shall avoid excessively technical terminology when it is not necessary.
+
+When financial or quantitative concepts are used, they shall be explainable through contextual information or through the AI assistant.
+
+### RU04 — Response Time
+
+Common queries shall produce a response within a reasonable amount of time, avoiding unnecessary waiting for the user.
+
+### RU05 — System Feedback
+
+When a query is being processed, the system shall clearly indicate that it is working on it.
+
+### RU06 — Error Handling
+
+Errors shall be presented through messages that are understandable to the user.
+
+For example, instead of displaying `API_ERROR_502`, the system should display:
+
+> It was not possible to retrieve information about this company at this time. Please try again later.
+
+### RU07 — Visual Consistency
+
+Buttons, colors, charts, tables, and navigation elements shall maintain a consistent design throughout the application.
+
+### RU08 — Responsive Design
+
+The platform shall adapt to different screen sizes, especially:
+
+- Laptops.
 - Tablets.
-- Dispositivos móviles.
+- Mobile devices.
 
-### RU09 — Visualización clara
+### RU09 — Clear Visualization
 
-Los gráficos deberán utilizar escalas, etiquetas, unidades y períodos claramente identificables.
+Charts shall use clearly identifiable scales, labels, units, and time periods.
 
-### RU10 — Transparencia de las predicciones
+### RU10 — Prediction Transparency
 
-El sistema deberá indicar claramente cuándo una información corresponde a:
+The system shall clearly indicate when information corresponds to:
 
-- Datos históricos.
-- Indicadores calculados.
-- Predicciones del modelo.
-- Interpretaciones generadas mediante IA.
+- Historical data.
+- Calculated indicators.
+- Model predictions.
+- AI-generated interpretations.
 
-### RU11 — Prevención de errores
+### RU11 — Error Prevention
 
-La interfaz deberá prevenir consultas inválidas cuando sea posible.
+The interface shall prevent invalid queries whenever possible.
 
-Por ejemplo, deberá evitar que el usuario solicite información sobre una empresa que no pertenece al universo disponible.
+For example, it should prevent users from requesting information about a company that is not part of the available data universe.
 
-### RU12 — Accesibilidad
+### RU12 — Accessibility
 
-Los elementos visuales deberán mantener suficiente contraste y los textos deberán ser legibles.
+Visual elements shall maintain sufficient contrast, and text shall be readable.
 
-Las acciones principales deberán poder identificarse claramente sin depender exclusivamente del color.
-
----
-
-## 3. Requisitos de base de datos
-
-### DBR01 — Empresas
-
-El sistema deberá almacenar información básica de las empresas consultadas.
-
-### DBR02 — Símbolos bursátiles
-
-El sistema deberá almacenar el símbolo bursátil asociado a cada empresa.
-
-### DBR03 — Actualizaciones
-
-El sistema deberá almacenar la fecha de actualización de la información empresarial.
-
-### DBR04 — Consultas realizadas
-
-El sistema deberá registrar las consultas realizadas por los usuarios.
-
-### DBR05 — Relación consulta–empresa
-
-El sistema deberá asociar cada consulta realizada con la empresa consultada.
+Primary actions shall be clearly identifiable without relying exclusively on color.
 
 ---
 
-## 4. Requisitos funcionales
+## 3. Database Requirements
 
-### FR01 — Búsqueda de empresas
+### DBR01 — Companies
 
-El sistema deberá permitir buscar una empresa por su nombre o símbolo bursátil.
+The system shall store basic information about the companies being queried.
 
-### FR02 — Visualización de resultados de búsqueda
+### DBR02 — Stock Tickers
 
-El sistema deberá mostrar una lista de resultados que coincidan con la búsqueda realizada por el usuario.
+The system shall store the stock ticker associated with each company.
 
-### FR03 — Selección de empresa
+### DBR03 — Updates
 
-El sistema deberá permitir seleccionar una empresa de la lista de resultados obtenidos.
+The system shall store the date on which company information was last updated.
 
-### FR04 — Información básica de la empresa
+### DBR04 — Queries Performed
 
-El sistema deberá mostrar información básica de la empresa seleccionada.
+The system shall record queries performed by users.
 
-### FR05 — Precio actual de la acción
+### DBR05 — Query–Company Relationship
 
-El sistema deberá mostrar el precio actual de la acción de la empresa seleccionada.
+The system shall associate each query with the company being queried.
 
-### FR06 — Información financiera reciente
+---
 
-El sistema deberá mostrar información financiera reciente de la empresa seleccionada.
+## 4. Functional Requirements
 
-### FR07 — Consulta histórica
+### FR01 — Company Search
 
-El sistema deberá permitir consultar información histórica de una empresa.
+The system shall allow users to search for a company by its name or stock ticker.
 
-### FR08 — Consulta mediante lenguaje natural
+### FR02 — Display Search Results
 
-El sistema deberá permitir realizar consultas utilizando lenguaje natural.
+The system shall display a list of results matching the user's search.
 
-### FR09 — Respuesta del asistente inteligente
+### FR03 — Company Selection
 
-El sistema deberá generar una respuesta del asistente de inteligencia artificial a partir de la consulta realizada por el usuario.
+The system shall allow users to select a company from the list of search results.
 
-### FR10 — Presentación de respuestas
+### FR04 — Basic Company Information
 
-El sistema deberá mostrar al usuario la respuesta generada por el asistente de inteligencia artificial.
+The system shall display basic information about the selected company.
 
-### FR11 — Consulta de múltiples empresas
+### FR05 — Current Stock Price
 
-El sistema deberá permitir consultar información de diferentes empresas durante una misma sesión.
+The system shall display the current stock price of the selected company.
 
-### FR12 — Visualización del símbolo bursátil
+### FR06 — Recent Financial Information
 
-El sistema deberá mostrar el símbolo bursátil de la empresa seleccionada.
+The system shall display recent financial information about the selected company.
 
-### FR13 — Visualización del sector económico
+### FR07 — Historical Query
 
-El sistema deberá mostrar el sector económico de la empresa seleccionada.
+The system shall allow users to query historical information about a company.
 
-### FR14 — Visualización de fecha de actualización
+### FR08 — Natural Language Query
 
-El sistema deberá mostrar la fecha de actualización de la información financiera consultada.
+The system shall allow users to make queries using natural language.
 
-### FR15 — Acceso web
+### FR09 — Intelligent Assistant Response
 
-El sistema deberá permitir el acceso mediante un navegador web.
+The system shall generate a response from the artificial intelligence assistant based on the user's query.
 
-### FR16 — Organización de información
+### FR10 — Response Presentation
 
-El sistema deberá presentar la información financiera organizada por categorías.
+The system shall display the response generated by the artificial intelligence assistant to the user.
 
-### FR17 — Nueva consulta
+### FR11 — Query Multiple Companies
 
-El sistema deberá permitir realizar una nueva consulta después de mostrar una respuesta.
+The system shall allow users to query information about different companies during the same session.
 
-### FR18 — Consulta directa al asistente
+### FR12 — Stock Ticker Display
 
-El sistema deberá permitir consultar una empresa directamente desde el asistente inteligente.
+The system shall display the stock ticker of the selected company.
 
-### FR19 — Mensaje sin resultados
+### FR13 — Economic Sector Display
 
-El sistema deberá mostrar un mensaje cuando una búsqueda no produzca resultados.
+The system shall display the economic sector of the selected company.
 
-### FR20 — Consulta de términos financieros
+### FR14 — Information Update Date
 
-El sistema deberá permitir consultar explicaciones básicas de términos financieros.
+The system shall display the date on which the queried financial information was last updated.
 
+### FR15 — Web Access
+
+The system shall be accessible through a web browser.
+
+### FR16 — Information Organization
+
+The system shall present financial information organized by category.
+
+### FR17 — New Query
+
+The system shall allow users to perform a new query after displaying a response.
+
+### FR18 — Direct Query to the Assistant
+
+The system shall allow users to query a company directly through the intelligent assistant.
+
+### FR19 — No Results Message
+
+The system shall display a message when a search produces no results.
+
+### FR20 — Financial Terms Query
+
+The system shall allow users to request basic explanations of financial terms.
