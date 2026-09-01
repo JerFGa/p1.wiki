@@ -24,16 +24,15 @@ FinSight AI aims to solve this problem through a web platform that centralizes f
 
 ## Target Users
 
-The product is aimed at anyone interested in learning about, exploring, or querying information related to the financial market, regardless of their level of experience.
+The product is aimed at anyone interested in **learning about, exploring, or querying information related to financial markets**, regardless of their level of knowledge or experience.
 
-The system is designed for people with any level of financial knowledge and experience and will not require advanced technical knowledge to make queries. The interface and responses from the artificial intelligence assistant will be designed to facilitate the understanding of the financial information presented.
+However, different users will have different needs and may use the system's functionalities in different ways. Therefore, the target audience is divided into two main user profiles:
 
-This includes:
+- **Beginner User:** A person with little or no previous knowledge of finance or investing. Their main use of the system is to **learn, explore financial concepts, and understand market behavior**. For this profile, the system should prioritize simple explanations, context, definitions of financial terms, and clear disclaimers about the limitations of the information provided. More advanced features, such as predictions and rankings, should primarily be presented as **exploration and learning tools**, rather than as direct investment recommendations.
 
-- People who want to get started in the world of investing.
-- Users interested in understanding stock market behavior.
-- Beginner investors looking for support in interpreting financial information.
-- People with prior knowledge who want to access company information quickly and intuitively.
+- **Basic/Intermediate Financial Knowledge User:** A person who already has a basic or intermediate understanding of financial markets and wants to **centralize information, analyze companies, and save time** when researching financial data. This user can take advantage of more advanced features, such as rankings, company comparisons, financial analysis, and predictions, while understanding that these tools provide supporting information and do not guarantee future results.
+
+This segmentation resolves the apparent contradiction between targeting **“any level of financial knowledge”** and offering advanced functionalities. The product is accessible to users regardless of their experience, but **not every feature requires the same level of knowledge to interpret correctly**. The system should therefore adapt the depth of explanations and level of guidance to each user's needs, allowing beginners to learn progressively while enabling more experienced users to access financial information and analysis quickly and intuitively.
 
 ---
 
