@@ -97,5 +97,11 @@ Instructions are documented in the `README.md` file:
 
 All commits include descriptive messages documenting the development progress and changes made by each team member.
 
-## Video
-El video se encuentra en la carpeta `evidenciasEntrega2/`
+## 4. Video
+
+[Watch the video](https://drive.google.com/file/d/13b-I5JI394LXNvCRi7-JiIs2ALNnZaaR/view?usp=drive_link)
+
+The video includes:
+- **Pitch** [01:00]: Team members, project name, problem, solution, and vision
+- **Requirements explanation** [02:00]: Detailed explanation of deliverable 2 features
+- **Evidence** [02:00]: Demonstration of completed requirements for this iteration
