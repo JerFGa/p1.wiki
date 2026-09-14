@@ -1,7 +1,18 @@
 # Derivable 2
 
 ## 1.1 Diagramas
-Los diagramas ya se encuentran en la sección [[(Week 3) Domain Model Diagram]]
+
+### Analytics
+![Analytics](analitycs.jpeg)
+
+### Component
+![Component](component.jpeg)
+
+### Data Model
+![Data Model](datamodel.jpeg)
+
+### Deploy
+![Deploy](deploy.jpeg)
 
 ## 2. Mockups
 
