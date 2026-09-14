@@ -2,9 +2,6 @@
 
 ## 1.1 Diagramas
 
-### Analytics
-![Analytics](analitycs.jpeg)
-
 ### Component
 ![Component](component.jpeg)
 
@@ -13,6 +10,9 @@
 
 ### Deploy
 ![Deploy](deploy.jpeg)
+
+## 1.2 Analytics
+![Analytics](analitycs.jpeg)
 
 ## 2. Mockups
 
