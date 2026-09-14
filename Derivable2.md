@@ -31,5 +31,71 @@
 ### Settings
 ![Settings](settings.jpeg)
 
+## 3. Repository
+
+The project repository is available at: [https://github.com/JerFGa/p1](https://github.com/JerFGa/p1)
+
+### Repository Structure
+
+The repository follows the **Model-View-Controller (MVC)** pattern using Django:
+
+```
+P1/
+├── core/                    # Main Django app
+│   ├── templates/          # Views (HTML templates)
+│   ├── static/             # CSS and JavaScript
+│   ├── views.py            # Controllers
+│   ├── models.py           # Models
+│   └── urls.py             # URL routing
+├── p1/                     # Django project settings
+├── requirements.txt        # Python dependencies
+├── README.md               # Project documentation
+└── manage.py
+```
+
+### Dependencies (requirements.txt)
+
+All required libraries are listed in `requirements.txt`:
+
+**Core Framework:**
+- Django 6.1.1
+
+**Machine Learning:**
+- NumPy - Numerical computing
+- Pandas - Data manipulation
+- Scikit-learn - ML algorithms
+- PyTorch - Deep learning
+- Matplotlib & Seaborn - Data visualization
+- Plotly - Interactive charts
+
+**Financial Data:**
+- yfinance - Yahoo Finance API
+- TA - Technical analysis indicators
+
+### Running the Application
+
+Instructions are documented in the `README.md` file:
+
+1. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. **Run migrations:**
+   ```bash
+   python manage.py migrate
+   ```
+
+3. **Start server:**
+   ```bash
+   python manage.py runserver
+   ```
+
+4. **Access:** http://127.0.0.1:8000/
+
+### Commits
+
+All commits include descriptive messages documenting the development progress and changes made by each team member.
+
 ## Video
 El video se encuentra en la carpeta `evidenciasEntrega2/`
