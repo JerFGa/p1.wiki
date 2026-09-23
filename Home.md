@@ -1,9 +1,41 @@
+# FinancialRAG — Project Wiki
+> **Universidad EAFIT · Course ST0251 (Project 1)**  
+> **System:** Financial Market Intelligence Assistant with RAG & FinBERT Machine Learning
 
-# Class Week 3:
-* [[(Week 3) Product Vision]]
-* [[(Week 3) Domain Model Diagram]]
-* [[(Week 3) Mockups]]
-* [(Week 3) Backlog](https://github.com/users/sebvilcal/projects/2)
+---
 
-# Derivable 2:
-* [[Derivable2]]
+## 🌟 Welcome to the FinancialRAG Wiki
+This wiki serves as the central architectural, functional, and project management knowledge base for **FinancialRAG**, an intelligent quantitative system designed to synthesize real-time financial market signals, corporate news, and FinBERT sentiment predictions for the S&P 500 equity universe.
+
+---
+
+## 📌 Deliverables Navigation
+
+### 🚀 [Deliverable 3: MVP (Current Sprint)](Deliverable-3-MVP)
+* **Architecture & Data:**
+  * [Deployment Diagram (UML)](Deliverable-3-MVP#11-deployment-diagram)
+  * [Component Diagram (UML)](Deliverable-3-MVP#12-component-diagram)
+  * [Relational Data Model (RDS)](Deliverable-3-MVP#13-data-model)
+* **Corporate Image:** Brand identity, slogan, color palette, and user interface showcases.
+* **Repository & Setup:** Instructions, dependencies, and execution guide.
+* **Usability & UX Acceptance Testing:** Detailed empirical evaluation with 2 end users (SUS Score: 90/100).
+* **Project Management:** User Stories Backlog (HU01–HU07), weekly meeting logs, and Sprint Retrospective.
+* **Sprint Review:** Pitch and demonstration script for class presentation.
+
+---
+
+### 📦 [Deliverable 2: Architecture & Prototypes](Derivable2)
+* Early system diagrams, component drafts, initial UI mockups, and week 8-9 monitor feedback logs.
+
+---
+
+## 📋 Project Specifications & Documentation
+* **[User Stories & System Requirements](Functionality,-usability-and-HUs):** Formal backlog specification in English with Gherkin acceptance criteria (HU01 to HU07).
+* **[Product Vision](Week-3-Product-Vision):** Core problem statement, target personas, value proposition, and competitive differentiators.
+* **[Domain Model Diagram](Domain-Model-Diagram):** Conceptual domain mapping for financial instruments, news feeds, and sentiment features.
+
+---
+
+## 🛠️ Repository & Architecture Resources
+* **Source Code:** [https://github.com/JerFGa/p1](https://github.com/JerFGa/p1) (Branch: `development`)
+* **UML Draw.io Architecture File:** Downloadable from [`docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio)
