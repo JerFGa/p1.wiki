@@ -1,11 +1,5 @@
 # Deliverable 3: MVP — FinancialRAG
 
-> **Universidad EAFIT · Course ST0251**  
-> **Repository:** [https://github.com/JerFGa/p1](https://github.com/JerFGa/p1)  
-> **Branch:** `development` | **Release Version:** MVP v1.0.0  
-
----
-
 ## 1. Architecture & Data
 
 ### 1.1. Deployment Diagram

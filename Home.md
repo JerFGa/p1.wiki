@@ -1,8 +1,5 @@
 # FinancialRAG — Project Wiki
-> **Universidad EAFIT · Course ST0251 (Project 1)**  
-> **System:** Financial Market Intelligence Assistant with RAG & FinBERT Machine Learning
 
----
 
 ## Welcome to the FinancialRAG Wiki
 This wiki serves as the central architectural, functional, and project management knowledge base for **FinancialRAG**, an intelligent quantitative system designed to synthesize real-time financial market signals, corporate news, and FinBERT sentiment predictions for the S&P 500 equity universe.
