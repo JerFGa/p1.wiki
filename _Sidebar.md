@@ -27,4 +27,4 @@
 
 #### Links
 * **[GitHub Repository](https://github.com/JerFGa/p1)**
-* **[Sprint Board](https://github.com/users/sebvilcal/projects/2)**
+* **[Issues & Backlog](https://github.com/JerFGa/p1/issues)**

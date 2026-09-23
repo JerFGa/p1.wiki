@@ -1,8 +1,7 @@
 # Deliverable 3: MVP — FinancialRAG
 
 > **Universidad EAFIT**  
-> **Course:** ST0251 — Project 1 (Software Architecture & Quantitative Systems)  
-> **Team:** Jeremías Figueroa García, Sebastián Villegas Calle  
+> **Author / Project Lead:** Jeremías Figueroa García (jfigueroag@eafit.edu.co)  
 > **Repository:** [https://github.com/JerFGa/p1](https://github.com/JerFGa/p1)  
 > **Branch:** `development` | **Release Version:** MVP v1.0.0  
 
@@ -333,20 +332,20 @@ Users performed four sequential predefined tasks:
 | :--- | :--- | :---: | :---: | :---: |
 | **HU01** | Search and Explore S&P 500 Company Information | 3 pts | **Done** | Jeremías Figueroa |
 | **HU02** | Query Financial Information with RAG & Source Citations | 5 pts | **Done** | Jeremías Figueroa |
-| **HU03** | Visualize 30-Day Historical Performance & Return Curves | 5 pts | **Done** | Sebastián Villegas |
+| **HU03** | Visualize 30-Day Historical Performance & Return Curves | 5 pts | **Done** | Jeremías Figueroa |
 | **HU04** | Explore Model Predictions with High-Conviction Meta-Labeling | 8 pts | **Done** | Jeremías Figueroa |
-| **HU05** | Filter & Read Verified News with FinBERT Sentiment Badges | 3 pts | **Done** | Sebastián Villegas |
-| **HU06** | System Telemetry & Model Evaluation Analytics Dashboard | 5 pts | **Done** | Sebastián Villegas |
+| **HU05** | Filter & Read Verified News with FinBERT Sentiment Badges | 3 pts | **Done** | Jeremías Figueroa |
+| **HU06** | System Telemetry & Model Evaluation Analytics Dashboard | 5 pts | **Done** | Jeremías Figueroa |
 | **HU07** | Configuration Persistence & Dynamic Source Selection (.env) | 3 pts | **Done** | Jeremías Figueroa |
 
 ### 5.2. Weekly Meetings & Standups
-* **Week 10 Meeting (Architecture Alignment):**
-  * *Jeremías:* Integrated Variant C LightGBM with FinBERT features and created hybrid RAG service.
-  * *Sebastián:* Built Chart.js frontends and verified Tailwind responsive containers.
-  * *Blockers:* Resolved SQLite concurrency lock using bulk transactions.
-* **Week 11 Meeting (MVP Usability & Deliverable 3 Review):**
-  * *Jeremías:* Decoupled `.env` configuration, eliminated hardcoded credentials, and generated UML Draw.io architecture diagrams.
-  * *Sebastián:* Executed acceptance testing protocol with end users and calculated SUS usability metrics.
+* **Week 10 Sprint (Architecture Alignment & ML Pipeline):**
+  * Integrated Variant C LightGBM with FinBERT features and created hybrid RAG service.
+  * Implemented Chart.js frontends and verified responsive navigation containers.
+  * Resolved SQLite concurrency lock using bulk transactions.
+* **Week 11 Sprint (MVP Usability & Deliverable 3 Review):**
+  * Decoupled `.env` configuration, eliminated hardcoded credentials, and generated UML Draw.io architecture diagrams.
+  * Executed acceptance testing protocol with end users and calculated SUS usability metrics.
 
 ### 5.3. Sprint Retrospective
 * **What to Continue Doing (Best Practices):**
