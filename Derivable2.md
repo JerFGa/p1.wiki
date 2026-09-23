@@ -129,10 +129,10 @@ During week 8, the following issues were identified:
 In week 9, we presented the corrections for all the issues mentioned in week 8:
 
 **Corrections made:**
-- ✅ All documentation and comments translated to English
-- ✅ Diagrams properly linked and accessible in the wiki
-- ✅ User stories refined and aligned with project requirements
-- ✅ Code structure improved based on feedback
+- [Completed] All documentation and comments translated to English
+- [Completed] Diagrams properly linked and accessible in the wiki
+- [Completed] User stories refined and aligned with project requirements
+- [Completed] Code structure improved based on feedback
 
 **Additional feedback received:**
 - **Branch naming**: Individual branches should have proper names (e.g., `JeremiasFigueroaGarcia`)

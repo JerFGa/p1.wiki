@@ -4,14 +4,14 @@
 
 ---
 
-## 🌟 Welcome to the FinancialRAG Wiki
+## Welcome to the FinancialRAG Wiki
 This wiki serves as the central architectural, functional, and project management knowledge base for **FinancialRAG**, an intelligent quantitative system designed to synthesize real-time financial market signals, corporate news, and FinBERT sentiment predictions for the S&P 500 equity universe.
 
 ---
 
-## 📌 Deliverables Navigation
+## Deliverables Navigation
 
-### 🚀 [Deliverable 3: MVP (Current Sprint)](Deliverable-3-MVP)
+### [Deliverable 3: MVP (Current Sprint)](Deliverable-3-MVP)
 * **Architecture & Data:**
   * [Deployment Diagram (UML)](Deliverable-3-MVP#11-deployment-diagram)
   * [Component Diagram (UML)](Deliverable-3-MVP#12-component-diagram)
@@ -24,18 +24,18 @@ This wiki serves as the central architectural, functional, and project managemen
 
 ---
 
-### 📦 [Deliverable 2: Architecture & Prototypes](Derivable2)
+### [Deliverable 2: Architecture & Prototypes](Derivable2)
 * Early system diagrams, component drafts, initial UI mockups, and week 8-9 monitor feedback logs.
 
 ---
 
-## 📋 Project Specifications & Documentation
+## Project Specifications & Documentation
 * **[User Stories & System Requirements](Functionality,-usability-and-HUs):** Formal backlog specification in English with Gherkin acceptance criteria (HU01 to HU07).
 * **[Product Vision](Week-3-Product-Vision):** Core problem statement, target personas, value proposition, and competitive differentiators.
 * **[Domain Model Diagram](Domain-Model-Diagram):** Conceptual domain mapping for financial instruments, news feeds, and sentiment features.
 
 ---
 
-## 🛠️ Repository & Architecture Resources
+## Repository & Architecture Resources
 * **Source Code:** [https://github.com/JerFGa/p1](https://github.com/JerFGa/p1) (Branch: `development`)
 * **UML Draw.io Architecture File:** Downloadable from [`docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio)

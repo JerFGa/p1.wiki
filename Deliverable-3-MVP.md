@@ -215,7 +215,7 @@ erDiagram
 
 ### 2.3. User Interfaces (Integrated Brand Experience)
 1. **Home / RAG Assistant (`/`):** Unified conversational interface with quick suggestion chips, live S&P 500 top-predicted cards with sentiment badges, and source-cited chat streaming.
-2. **Portfolio Management (`/portfolio/`):** Sortable table of 60 active equities, dynamic YTD calculation, High-Conviction badges (`⭐ 65%`), and click-to-open 30-day interactive performance modal.
+2. **Portfolio Management (`/portfolio/`):** Sortable table of 60 active equities, dynamic YTD calculation, High-Conviction badges (`[65% Conviction]`), and click-to-open 30-day interactive performance modal.
 3. **News Feed (`/newsfeed/`):** Live full-text search across 1,322 verified articles, category tabs, and FinBERT sentiment badges.
 4. **Model Analytics (`/analytics/`):** Real-time KPI banner (Hit Rate, Information Coefficient, RMSE, MAE, Meta-Labeling conviction card), 14-day market fluctuation chart, and 7-color news distribution donut.
 5. **System Settings (`/settings/`):** Toggleable news sources with real-time session persistence.
@@ -370,5 +370,5 @@ FinancialRAG bridges the gap between raw quantitative market factors and unstruc
 ### 6.2. Live Demo Script (Class Presentation)
 1. **Introduction (1 min):** Present problem, team members, and the hybrid AI architecture.
 2. **RAG Workflow (1.5 min):** Send natural language query *"Analyze AAPL recent sentiment and projected return"*. Highlight instant response with numbered citations `[1]`, `[2]`.
-3. **Portfolio & Conviction Badges (1.5 min):** Filter portfolio table, demonstrate the `⭐ 65%` High-Conviction badge, and click to reveal the 30-day interactive performance curve.
+3. **Portfolio & Conviction Badges (1.5 min):** Filter portfolio table, demonstrate the `[65% Conviction]` High-Conviction badge, and click to reveal the 30-day interactive performance curve.
 4. **Analytics & Metrics (1 min):** Walk through the live KPIs (52.28% global Hit Rate, 65.35% conviction accuracy, +0.4384 IC) and verified source distribution donut chart.
