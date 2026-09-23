@@ -1,7 +1,6 @@
 # Deliverable 3: MVP — FinancialRAG
 
-> **Universidad EAFIT**  
-> **Author / Project Lead:** Jeremías Figueroa García (jfigueroag@eafit.edu.co)  
+> **Universidad EAFIT · Course ST0251**  
 > **Repository:** [https://github.com/JerFGa/p1](https://github.com/JerFGa/p1)  
 > **Branch:** `development` | **Release Version:** MVP v1.0.0  
 
@@ -330,13 +329,13 @@ Users performed four sequential predefined tasks:
 
 | ID | User Story Title | Estimation | Status | Assigned |
 | :--- | :--- | :---: | :---: | :---: |
-| **HU01** | Search and Explore S&P 500 Company Information | 3 pts | **Done** | Jeremías Figueroa |
-| **HU02** | Query Financial Information with RAG & Source Citations | 5 pts | **Done** | Jeremías Figueroa |
-| **HU03** | Visualize 30-Day Historical Performance & Return Curves | 5 pts | **Done** | Jeremías Figueroa |
-| **HU04** | Explore Model Predictions with High-Conviction Meta-Labeling | 8 pts | **Done** | Jeremías Figueroa |
-| **HU05** | Filter & Read Verified News with FinBERT Sentiment Badges | 3 pts | **Done** | Jeremías Figueroa |
-| **HU06** | System Telemetry & Model Evaluation Analytics Dashboard | 5 pts | **Done** | Jeremías Figueroa |
-| **HU07** | Configuration Persistence & Dynamic Source Selection (.env) | 3 pts | **Done** | Jeremías Figueroa |
+| **HU01** | Search and Explore S&P 500 Company Information | 3 pts | **Done** | Development Team |
+| **HU02** | Query Financial Information with RAG & Source Citations | 5 pts | **Done** | Development Team |
+| **HU03** | Visualize 30-Day Historical Performance & Return Curves | 5 pts | **Done** | Development Team |
+| **HU04** | Explore Model Predictions with High-Conviction Meta-Labeling | 8 pts | **Done** | Development Team |
+| **HU05** | Filter & Read Verified News with FinBERT Sentiment Badges | 3 pts | **Done** | Development Team |
+| **HU06** | System Telemetry & Model Evaluation Analytics Dashboard | 5 pts | **Done** | Development Team |
+| **HU07** | Configuration Persistence & Dynamic Source Selection (.env) | 3 pts | **Done** | Development Team |
 
 ### 5.2. Weekly Meetings & Standups
 * **Week 10 Sprint (Architecture Alignment & ML Pipeline):**
