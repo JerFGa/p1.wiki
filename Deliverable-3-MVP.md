@@ -3,15 +3,15 @@
 ## 1. Architecture & Data
 
 ### 1.1. Deployment Diagram
-The deployment diagram depicts the runtime execution architecture across hardware nodes, execution environments, network protocols, and containerized processes as currently implemented in the MVP.
+The deployment diagram depicts the runtime execution architecture across hardware nodes, execution environments, network protocols, containerized processes, and deployed artifacts as implemented in the Sprint 3 MVP:
 
-![Deployment Diagram](deployment_diagram.png)
+![UML 2.5 Deployment Diagram](deployment_diagram.png)
 
 #### Explicit Changes Made in Sprint 3:
-1. **Introduction of Service Layer (`core/services/`)**: Separated quantitative ML inference and RAG text retrieval from web controllers to prevent monolithic controllers.
+1. **Introduction of Service Layer (`core/services/`)**: Decoupled quantitative ML inference (`MetaLabelingInferenceService`) and NLP retrieval (`FinancialRAGService`) from web controllers into dedicated service workers.
 2. **Environment Configuration via `.env`**: Decoupled database engine, host binding (`ALLOWED_HOSTS`), secrets, and model parameters using `python-dotenv`.
-3. **Meta-Labeling Conviction Strategy**: Integrated secondary confirmation filter yielding 65.35% directional hit rate on high-conviction signals.
-4. **Relational Scale & Telemetry**: Added `ChatQuery` logging model and enriched database to 1.07M predictions and 1,322 verified news articles.
+3. **Multi-Model Inference & Storage Engine**: Integrated dual storage execution environments: SQLite 3 relational database (`db.sqlite3` with 1.07M predictions) and local Ext4 model storage (`lightgbm_variant_c.pkl`, `sp500_historical_alpha158.parquet`).
+4. **External Financial Cloud Ingestion**: Configured outbound HTTPS REST endpoints to Yahoo Finance (`yfinance`), Finnhub financial wire feeds, and Hugging Face Hub (`ProsusAI/finbert`).
 
 ---
 
@@ -37,69 +37,31 @@ Defines the conceptual domain entities, relationships, attributes, and operation
 
 #### Draw.io Native Deliverables:
 The native, fully editable Draw.io files are available in the repository at:
+* **UML 2.5 Deployment Diagram:** [`docs/diagrams/Deliverable3_Deployment_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Deployment_Diagram.drawio)
 * **Architecture Diagram (Layers & Packages):** [`docs/diagrams/Deliverable3_Architecture_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Architecture_Diagram.drawio)
 * **UML 2.5 Component Diagram (Formal Specification):** [`docs/diagrams/Deliverable3_Component_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Component_Diagram.drawio)
 * **Combined Multi-Page Diagram:** [`docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio)
+* **Relational Data Model (Crow's Foot RDS):** [`docs/diagrams/Deliverable3_DataModel_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_DataModel_Diagram.drawio)
 
 ---
 
 ### 1.3. Data Model (Relational Database - RDS)
-Models the relational database schema implemented in `db.sqlite3` with explicit primary keys, foreign keys, and cardinalities:
+Models the relational database schema implemented in `db.sqlite3` designed in Draw.io following Information Engineering (IE) / Crow's Foot notation with explicit primary keys (`PK`), foreign keys (`FK`), column data types, constraints, and cardinalities:
 
 ![Relational Data Model RDS](datamodel_diagram.png)
 
-```mermaid
-erDiagram
-    STOCK_PREDICTION {
-        int id PK
-        varchar(10) ticker "Indexed"
-        date date "Indexed"
-        float predicted_return
-        float actual_return "Nullable"
-        varchar(50) model_version "Indexed"
-    }
-
-    NEWS_ARTICLE {
-        int id PK
-        varchar(10) ticker "Indexed"
-        date date "Indexed"
-        varchar(255) headline
-        text text
-        varchar(100) source "Indexed"
-        float sentiment_score
-        varchar(50) category "Indexed"
-    }
-
-    SENTIMENT_FEATURE {
-        int id PK
-        varchar(10) ticker "Indexed"
-        date date "Indexed"
-        float sentiment_mean
-        float sentiment_max
-        float sentiment_dispersion
-        int news_volume
-    }
-
-    CHAT_QUERY {
-        int id PK
-        varchar(500) query_text
-        varchar(100) session_key
-        text response_text
-        int sources_count
-        int latency_ms
-        varchar(50) user_label
-        datetime created_at
-    }
-
-    STOCK_PREDICTION ||--o{ SENTIMENT_FEATURE : "shares (ticker, date)"
-    NEWS_ARTICLE }o--|| SENTIMENT_FEATURE : "aggregated into"
-```
+#### Explicit Changes Made in Sprint 3:
+1. **Multi-Model Prediction Tracking**: Expanded `core_stockprediction` schema with `model_version` indexing to support comparative backtesting between `alpha158_baseline` (1.05M rows) and `variant_c_sentiment_augmented` (21,228 rows).
+2. **Operational RAG Telemetry Schema**: Introduced `core_chatquery` to capture real-time user queries, session keys, article citation counts, and inference latency (avg ~15ms).
+3. **Sentiment Feature Vector Integration**: Added `core_sentimentfeature` (816 daily aggregates) temporally aligned with market predictions via composite indexing on `(ticker, date)`.
+4. **Relational Consistency**: Maintained backward compatibility with Deliverable 2 `auth_user` (`[DBR06]`) and ticker dimension definitions (`[DBR02, DBR03]`).
 
 #### Relational Entities Summary:
-* **`StockPrediction` (1,075,689 rows):** Stores daily market model predictions across two versions: `alpha158_baseline` (1.05M) and `variant_c_sentiment_augmented` (21,228).
-* **`NewsArticle` (1,322 rows):** Contains verified financial wire articles from 7 authoritative sources (*Bloomberg, Reuters, The Wall Street Journal, CNBC, Financial Times, MarketWatch, Barron's*).
-* **`SentimentFeature` (816 rows):** Precomputed daily NLP vectors aggregating sentiment mean, extreme shocks, source dispersion, and media volume per ticker.
-* **`ChatQuery` (Active logs):** Real-time telemetry capturing RAG prompt latency (avg: ~15ms), citation volume, and user inquiries.
+* **`core_stockprediction` (1,075,689 rows):** Stores daily market model predictions across two versions: `alpha158_baseline` (1.05M) and `variant_c_sentiment_augmented` (21,228).
+* **`core_newsarticle` (1,322 rows):** Contains verified financial wire articles from 7 authoritative sources (*Bloomberg, Reuters, The Wall Street Journal, CNBC, Financial Times, MarketWatch, Barron's*).
+* **`core_sentimentfeature` (816 rows):** Precomputed daily NLP vectors aggregating sentiment mean, extreme shocks, source dispersion, and media volume per ticker.
+* **`core_chatquery` (Active logs):** Real-time telemetry capturing RAG prompt latency (avg: ~15ms), citation volume, and user inquiries.
+* **`auth_user` & `core_project`:** Manages user authentication, analysts' sessions, and project workspace metadata.
 
 ---
 
