@@ -3,57 +3,44 @@
 ## 1. Architecture & Data
 
 ### 1.1. Deployment Diagram
-The deployment diagram depicts the runtime execution architecture across hardware nodes, execution environments, network protocols, and containerized processes.
+The deployment diagram depicts the runtime execution architecture across hardware nodes, execution environments, network protocols, and containerized processes as currently implemented in the MVP.
 
 ```mermaid
 flowchart TD
-    subgraph ClientDevice ["Client Tier (Workstation / Mobile Device)"]
-        Browser["Modern Web Browser\n(Chrome / Firefox / Safari)\nHTML5 + ES6 + TailwindCSS + Chart.js"]
+    subgraph ClientNode ["Client Tier (User Workstation / Mobile Device)"]
+        Browser["Modern Web Browser (Chrome / Firefox / Safari)\nSingle-Page Interactivity: Tailwind CSS + Chart.js"]
     end
 
-    subgraph ApplicationHost ["Application Server Tier (Linux Host / VM - Port 8000)"]
-        subgraph WebServer ["Web & Application Container"]
-            Gunicorn["WSGI / ASGI Gateway Server\n(Gunicorn 21.2 / Django Dev Server)"]
-            DjangoApp["Django Core Web Framework\n(Django 6.1.1 on Python 3.14)\n• URL Dispatcher & Router\n• Context Processors (pipeline_status)\n• CSRF / Session Security Middleware"]
-            ServicesLayer["Service Layer (Domain Logic)\n• RAG Engine (rag_service.py)\n• ML Inference (ml_service.py)\n• FinBERT Aggregator (sentiment_service.py)"]
+    subgraph ServerHost ["Application Node (Linux Host · Port 8000)"]
+        DjangoApp["Django Core Web Server (Django 6.1.1 · Python 3.14)\n• Request Dispatcher & URL Routing (p1/ & core/urls.py)\n• Security, Session & CSRF Middleware\n• Context Processors (pipeline_status)"]
+
+        subgraph CoreSubsystems ["Core Application Packages"]
+            Controllers["Controllers Layer (core/views.py)\n• Web Views & REST API Handlers"]
+            Services["Service Layer (core/services/)\n• RAG Engine (rag_service.py)\n• ML Inference (ml_service.py)"]
+            ORM["Data Access Layer (core/models.py)\n• Django ORM Models"]
         end
 
-        subgraph LocalAIServices ["Local AI Microservices (Host Loopback)"]
-            FinBERT["FinBERT Transformer (PyTorch 2.6)\nProsus Sentiment Model (110M Params)\nLocal Cache & GPU/CPU Inferred"]
-            Ollama["Ollama Local LLM Daemon (Port 11434)\nModel: Llama 3 (8B) / Qwen 2.5 (7B)\nStreaming Inference Endpoint"]
-        end
-
-        subgraph StorageLayer ["Data Persistence Tier"]
-            SQLite["Relational Database (RDS)\nSQLite 3.45 (db.sqlite3 - 189 MB)\n1,075,689 Predictions | 1,322 Articles\n(Configurable to PostgreSQL via .env)"]
-            StaticFiles["Static Asset Store\n(staticfiles/)\nCSS, JS & Cached Charts"]
-        end
+        DB[("Relational Database (RDS)\nSQLite 3 (db.sqlite3 - 189 MB)\n1,075,689 Predictions · 1,322 News · 816 FinBERT Features")]
     end
 
-    subgraph ExternalNetwork ["External Market Providers"]
-        YahooFinance["Yahoo Finance Data API (yfinance)\nHistorical OHLCV & S&P 500 Market Data"]
-    end
-
-    Browser <-->|"HTTP/1.1 (Port 8000)\nGET/POST JSON & HTML"| Gunicorn
-    Gunicorn <--> DjangoApp
-    DjangoApp <--> ServicesLayer
-    ServicesLayer <-->|"In-Memory Tensor Pipeline\n(PyTorch Inference)"| FinBERT
-    ServicesLayer <-->|"HTTP REST (Port 11434)\nPOST /api/generate"| Ollama
-    DjangoApp <-->|"Django ORM (SQL Engine)"| SQLite
-    ServicesLayer <-->|"HTTPS REST Calls\nBatch Quotes"| YahooFinance
+    Browser <-->|"HTTP / JSON (Port 8000)\nGET / POST Requests"| DjangoApp
+    DjangoApp <--> Controllers
+    Controllers <--> Services
+    Controllers <--> ORM
+    Services <--> ORM
+    ORM <-->|"File I/O / SQL Queries\n(Local Disk)"| DB
 
     classDef host fill:#071428,stroke:#3b82f6,stroke-width:2px,color:#fff;
     classDef client fill:#040d1a,stroke:#10b981,stroke-width:2px,color:#fff;
-    classDef ext fill:#1f132b,stroke:#ec4899,stroke-width:2px,color:#fff;
-    class ApplicationHost host;
-    class ClientDevice client;
-    class ExternalNetwork ext;
+    class ServerHost host;
+    class ClientNode client;
 ```
 
 #### Explicit Changes Made in Sprint 3:
-1. **Separation of Concerns via Service Layer**: Introduced decoupled AI services (`rag_service`, `ml_service`, `sentiment_service`) running independently of HTTP request handlers.
-2. **Environment Configuration (`.env`)**: Decoupled database engine, host binding (`ALLOWED_HOSTS`), secrets, and Ollama endpoint URLs via `python-dotenv`.
-3. **Local AI Integration**: Added dedicated loopback connection to Ollama (`localhost:11434`) and FinBERT embeddings pipeline.
-4. **Relational Scale Upgrade**: Expanded dataset to 1,075,689 predictions and 1,322 verified financial articles.
+1. **Introduction of Service Layer (`core/services/`)**: Separated quantitative ML inference and RAG text retrieval from web controllers to prevent monolithic controllers.
+2. **Environment Configuration via `.env`**: Decoupled database engine, host binding (`ALLOWED_HOSTS`), secrets, and model parameters using `python-dotenv`.
+3. **Meta-Labeling Conviction Strategy**: Integrated secondary confirmation filter yielding 65.35% directional hit rate on high-conviction signals.
+4. **Relational Scale & Telemetry**: Added `ChatQuery` logging model and enriched database to 1.07M predictions and 1,322 verified news articles.
 
 ---
 
@@ -62,68 +49,60 @@ The software component diagram models internal modules, interfaces, and inter-pa
 
 ```mermaid
 flowchart TD
-    subgraph PresentationTier ["Presentation Layer (Templates & Static Assets)"]
-        BaseTpl["base.html\n(Sidebar Telemetry, Pipeline Status)"]
-        HomeTpl["home.html\n(RAG Assistant, Top Stocks)"]
-        PortTpl["portfolio.html\n(Table, 30d Modal Chart)"]
-        AnalyticsTpl["analytics.html\n(Model KPIs, Donut Chart)"]
-        NewsTpl["newsfeed.html\n(News Reader, FinBERT Badges)"]
+    subgraph ClientLayer ["Client"]
+        Desktop["Web App (Desktop)\nDashboard & Chart.js"]
+        Mobile["Web App (Mobile)\nResponsive Drawer UI"]
     end
 
-    subgraph ControllerTier ["Controller Layer (core/views.py)"]
-        HomeController["home()"]
-        PortfolioController["portfolio()"]
-        NewsController["newsfeed()"]
-        AnalyticsController["analytics()"]
-        ChatApiController["api_chat(POST)"]
-        HistoryApiController["api_ticker_history(GET)"]
-        SettingsApiController["api_save_settings(POST)"]
+    subgraph ServerContainer ["Server (Django 6.1.1 · Python 3.14 · Port 8000)"]
+        subgraph RoutesPkg ["app/routes (p1/ & core/urls.py)"]
+            WebRoutes["Web Routes\n(/portfolio, /news, /analytics)"]
+            ApiRoutes["API Routes\n(/api/chat, /api/history)"]
+        end
+
+        subgraph MiddlewarePkg ["app/middleware"]
+            MW["Security, Session & CSRF Middleware"]
+            Ctx["pipeline_status (ContextProcessor)"]
+        end
+
+        subgraph ControllersPkg ["app/controllers (core/views.py)"]
+            WebCtrl["WebViewController\n• home(), portfolio(), newsfeed()\n• analytics(), settings()"]
+            ApiCtrl["RestApiController\n• api_chat(), api_ticker_history()\n• api_analytics_volume(), api_save_settings()"]
+        end
+
+        subgraph ServicesPkg ["app/services (core/services/)"]
+            RAGSrv["RAGService (rag_service.py)\n• Query Context Retrieval\n• Evidence Extraction & Citation"]
+            MLSrv["MLPredictionService (ml_service.py)\n• LightGBM Variant C Inference\n• Meta-Labeling Conviction Filter (65% Hit Rate)"]
+        end
+
+        subgraph ModelsPkg ["app/models (core/models.py - Django ORM)"]
+            M_Pred["StockPrediction"]
+            M_News["NewsArticle"]
+            M_Sent["SentimentFeature"]
+            M_Chat["ChatQuery"]
+        end
+
+        subgraph TemplatesPkg ["resources/views (core/templates/)"]
+            T_Base["base.html"]
+            T_Views["home.html, portfolio.html, newsfeed.html, analytics.html"]
+        end
+
+        subgraph MigrationsPkg ["database/migrations"]
+            Migrations["0001_initial to 0003_chatquery"]
+        end
     end
 
-    subgraph ServiceTier ["Domain & Service Layer (core/services/)"]
-        RAGService["rag_service.py\n• Context Extraction\n• Multi-document Synthesizer\n• Source Citation Generator [1]"]
-        MLService["ml_service.py\n• LightGBM Variant C Predictor\n• Meta-Labeling Filter (65% Hit Rate)\n• Metric Calculator (IC, RMSE, MAE)"]
-        SentimentService["sentiment_service.py\n• FinBERT Polarity Scoring\n• Dispersion & Consensus Calculator"]
+    subgraph DatabaseTier ["Relational Database"]
+        DB[("SQLite 3\n(db.sqlite3)")]
     end
 
-    subgraph ModelTier ["Data Access & ORM Layer (core/models.py)"]
-        StockPredModel["StockPrediction\n(ticker, date, pred, actual, model_version)"]
-        NewsModel["NewsArticle\n(ticker, headline, text, source, sentiment, date)"]
-        SentimentModel["SentimentFeature\n(mean, max, dispersion, news_volume)"]
-        ChatQueryModel["ChatQuery\n(query_text, latency_ms, sources_count, timestamp)"]
-    end
-
-    subgraph DatabaseTier ["Persistence Tier"]
-        DB[(SQLite 3 / RDS Database)]
-    end
-
-    %% Wiring
-    HomeController --> RAGService
-    HomeController --> StockPredModel
-    PortfolioController --> StockPredModel
-    PortfolioController --> SentimentModel
-    NewsController --> NewsModel
-    AnalyticsController --> MLService
-    AnalyticsController --> ChatQueryModel
-    ChatApiController --> RAGService
-    HistoryApiController --> StockPredModel
-    HistoryApiController --> SentimentModel
-
-    RAGService --> NewsModel
-    RAGService --> StockPredModel
-    MLService --> StockPredModel
-    SentimentService --> NewsModel
-
-    StockPredModel --> DB
-    NewsModel --> DB
-    SentimentModel --> DB
-    ChatQueryModel --> DB
-
-    BaseTpl -.-> HomeController
-    HomeTpl -.-> HomeController
-    PortTpl -.-> PortfolioController
-    AnalyticsTpl -.-> AnalyticsController
-    NewsTpl -.-> NewsController
+    ClientLayer <-->|"HTTP Requests / Responses"| RoutesPkg
+    RoutesPkg --> ControllersPkg
+    ControllersPkg -.->|"Dependency"| ServicesPkg
+    ControllersPkg -.->|"Queries ORM"| ModelsPkg
+    ControllersPkg -->|"Renders View"| TemplatesPkg
+    ServicesPkg -.->|"Fetches Corpus / Features"| ModelsPkg
+    ModelsPkg <-->|"Django ORM SQL"| DB
 ```
 
 > **Editable Draw.io Diagram:** The native UML component diagram is available in the repository at [`docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio).
