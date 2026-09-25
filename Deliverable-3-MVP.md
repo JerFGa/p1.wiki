@@ -15,8 +15,8 @@ The deployment diagram depicts the runtime execution architecture across hardwar
 
 ---
 
-### 1.2. Architecture & Component Diagrams
-This section presents both the **System Architecture Diagram** (layered packages and class structure) and the **UML 2.5 Component Diagram** (modular components, interfaces, and assembly connectors).
+### 1.2. Architecture, Component & Class Diagrams
+This section presents the three core architectural models: the **System Architecture Diagram** (layered packages and class structure), the **UML 2.5 Component Diagram** (modular subsystems, ports, and assembly connectors), and the **Class Diagram / Domain Model**.
 
 #### 1.2.1. System Architecture Diagram (Layers & Packages)
 Models internal modules, subpackages, class definitions, and individual dependencies following the system architecture standards:
@@ -27,6 +27,13 @@ Models internal modules, subpackages, class definitions, and individual dependen
 Depicts decoupled software components, subsystem boundaries, interface contracts (lollipops and sockets), and assembly connectors:
 
 ![UML 2.5 Component Diagram](component_diagram.png)
+
+#### 1.2.3. Class Diagram (Domain Model)
+Defines the conceptual domain entities, relationships, attributes, and operations:
+
+* **Lucidchart Workspace:** [Class Diagram / Domain Model (Lucidchart)](https://lucid.app/lucidchart/d401eca0-2c7f-4d42-8f47-9d3f0ba844c3/edit?beaconFlowId=EFDEB739F6D6CBBB&invitationId=inv_8c65fd10-8da7-4505-b798-5fcb2532c5db&page=0_0#)
+* **Domain Model Reference:** [`Domain-Model-Diagram`](Domain-Model-Diagram)
+* *(The class diagram is maintained consistent with the Deliverable 2 domain model specification).*
 
 #### Draw.io Native Deliverables:
 The native, fully editable Draw.io files are available in the repository at:
@@ -98,28 +105,7 @@ erDiagram
 
 ## 2. Corporate Image
 
-### 2.1. Brand Identity
-* **Product Name:** **FinancialRAG**
-* **Brand Slogan:** *"Real-Time Market Intelligence Powered by Financial AI & FinBERT Sentiment"*
-* **Isotype / Logo Concept:** An emerald-hued neural node overlaid with stock candlestick vectors, representing the fusion of quantitative Alpha trading and natural language sentiment processing.
-
-### 2.2. Color Palette
-
-| Role | Color Name | Hex Code | Purpose / UI Application |
-| :--- | :--- | :---: | :--- |
-| **Primary Accent** | Emerald Green | `#34d399` / `#10b981` | Positive returns, Bullish FinBERT badges, High-Conviction tags, CTAs |
-| **Negative Accent**| Crimson Red | `#f87171` / `#ef4444` | Negative returns, Bearish sentiment tags, Warning states |
-| **Dark Canvas** | Midnight Navy | `#040d1a` / `#071428` | Background, card containers, persistent sidebar backdrop |
-| **Borders & Dividers**| Slate Navy | `#0d2040` / `#1a3a6e` | Card borders, table dividers, interactive modal borders |
-| **Text Primary** | Pure White / Silver | `#ffffff` / `#e2e8f0` | Stock tickers, numerical values, main titles |
-| **Text Muted** | Slate Gray | `#64748b` / `#94a3b8` | Metadata, subtitles, source names, latency badges |
-
-### 2.3. User Interfaces (Integrated Brand Experience)
-1. **Home / RAG Assistant (`/`):** Unified conversational interface with quick suggestion chips, live S&P 500 top-predicted cards with sentiment badges, and source-cited chat streaming.
-2. **Portfolio Management (`/portfolio/`):** Sortable table of 60 active equities, dynamic YTD calculation, High-Conviction badges (`[65% Conviction]`), and click-to-open 30-day interactive performance modal.
-3. **News Feed (`/newsfeed/`):** Live full-text search across 1,322 verified articles, category tabs, and FinBERT sentiment badges.
-4. **Model Analytics (`/analytics/`):** Real-time KPI banner (Hit Rate, Information Coefficient, RMSE, MAE, Meta-Labeling conviction card), 14-day market fluctuation chart, and 7-color news distribution donut.
-5. **System Settings (`/settings/`):** Toggleable news sources with real-time session persistence.
+*(Space reserved for corporate image definition: product commercial name, logo/isotype, color palette, and brand identity guidelines).*
 
 ---
 
@@ -266,7 +252,8 @@ Users performed four sequential predefined tasks:
 ## 6. Sprint Review & Demonstration
 
 ### 6.1. Product Pitch
-FinancialRAG bridges the gap between raw quantitative market factors and unstructured real-time news flow. By augmenting a 158-factor quantitative baseline with FinBERT sentiment intelligence, the system elevates directional hit rate from a 50.04% baseline up to **65.35%** on high-conviction trades, explaining every signal in natural language with verified press citations.
+
+*(Space reserved for product elevator pitch definition).*
 
 ### 6.2. Live Demo Script (Class Presentation)
 1. **Introduction (1 min):** Present problem, team members, and the hybrid AI architecture.

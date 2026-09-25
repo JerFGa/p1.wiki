@@ -13,12 +13,13 @@ This wiki serves as the central architectural, functional, and project managemen
   * [Deployment Diagram (UML)](Deliverable-3-MVP#11-deployment-diagram)
   * [Architecture Diagram (Layers & Packages)](Deliverable-3-MVP#121-system-architecture-diagram-layers--packages)
   * [Component Diagram (UML 2.5)](Deliverable-3-MVP#122-uml-25-component-diagram-formal-specification)
+  * [Class Diagram (Domain Model)](Deliverable-3-MVP#123-class-diagram-domain-model)
   * [Relational Data Model (RDS)](Deliverable-3-MVP#13-data-model-relational-database---rds)
-* **Corporate Image:** Brand identity, slogan, color palette, and user interface showcases.
+* **Corporate Image:** *(Reserved space for corporate brand identity definition).*
 * **Repository & Setup:** Instructions, dependencies, and execution guide.
 * **Usability & UX Acceptance Testing:** Detailed empirical evaluation with 2 end users (SUS Score: 90/100).
 * **Project Management:** User Stories Backlog (HU01–HU07), weekly meeting logs, and Sprint Retrospective.
-* **Sprint Review:** Pitch and demonstration script for class presentation.
+* **Sprint Review:** Product pitch (reserved space) and live demonstration script.
 
 ---
 
