@@ -44,8 +44,11 @@ flowchart TD
 
 ---
 
-### 1.2. Component Diagram
-The software component diagram models internal modules, interfaces, and inter-package dependencies following the layered MVC/Service-Layer architectural pattern.
+### 1.2. Architecture & Component Diagrams
+This section presents both the **System Architecture Diagram** (layered packages and class structure) and the **UML 2.5 Component Diagram** (modular components, interfaces, and assembly connectors).
+
+#### 1.2.1. System Architecture Diagram (Layers & Packages)
+Models internal modules, subpackages, class definitions, and individual dependencies following the system architecture standards:
 
 ```mermaid
 flowchart TD
@@ -55,57 +58,153 @@ flowchart TD
     end
 
     subgraph ServerContainer ["Server (Django 6.1.1 · Python 3.14 · Port 8000)"]
-        subgraph RoutesPkg ["app/routes (p1/ & core/urls.py)"]
-            WebRoutes["Web Routes\n(/portfolio, /news, /analytics)"]
-            ApiRoutes["API Routes\n(/api/chat, /api/history)"]
+        subgraph RoutesPkg ["app/routes (p1/urls.py & core/urls.py)"]
+            WebRoutes["routes/web.py\n(/portfolio, /news, /analytics)"]
+            ApiRoutes["routes/api.py\n(/api/chat, /api/history, /api/volume)"]
         end
 
-        subgraph MiddlewarePkg ["app/middleware"]
-            MW["Security, Session & CSRF Middleware"]
-            Ctx["pipeline_status (ContextProcessor)"]
+        subgraph MiddlewarePkg ["app/Middleware"]
+            CsrfMW["CsrfViewMiddleware"]
+            SecMW["SecurityMiddleware"]
+            SessMW["SessionMiddleware"]
         end
 
-        subgraph ControllersPkg ["app/controllers (core/views.py)"]
-            WebCtrl["WebViewController\n• home(), portfolio(), newsfeed()\n• analytics(), settings()"]
-            ApiCtrl["RestApiController\n• api_chat(), api_ticker_history()\n• api_analytics_volume(), api_save_settings()"]
+        subgraph ControllersPkg ["app/Http/Controllers (core/views.py)"]
+            subgraph WebControllers ["/Web"]
+                HomeController["HomeController"]
+                PortfolioController["PortfolioController"]
+                AnalyticsController["AnalyticsController"]
+                NewsfeedController["NewsfeedController"]
+                SettingsController["SettingsController"]
+            end
+
+            subgraph ApiControllers ["/Api"]
+                ChatApiController["ChatApiController"]
+                HistoryApiController["HistoryApiController"]
+                VolumeApiController["VolumeApiController"]
+                SettingsApiController["SettingsApiController"]
+            end
         end
 
-        subgraph ServicesPkg ["app/services (core/services/)"]
-            RAGSrv["RAGService (rag_service.py)\n• Query Context Retrieval\n• Evidence Extraction & Citation"]
-            MLSrv["MLPredictionService (ml_service.py)\n• LightGBM Variant C Inference\n• Meta-Labeling Conviction Filter (65% Hit Rate)"]
-        end
-
-        subgraph ModelsPkg ["app/models (core/models.py - Django ORM)"]
+        subgraph ModelsPkg ["app/Models (core/models.py)"]
+            M_Port["Portfolio"]
+            M_Asset["PortfolioAsset"]
             M_Pred["StockPrediction"]
             M_News["NewsArticle"]
             M_Sent["SentimentFeature"]
             M_Chat["ChatQuery"]
         end
 
-        subgraph TemplatesPkg ["resources/views (core/templates/)"]
-            T_Base["base.html"]
-            T_Views["home.html, portfolio.html, newsfeed.html, analytics.html"]
+        subgraph ServicesPkg ["app/Services (core/services/)"]
+            S_RAG["RAGService (rag_service.py)"]
+            S_ML["MLPredictionService (ml_service.py)"]
+            S_Sent["SentimentService (sentiment_service.py)"]
+            S_Port["PortfolioService (portfolio_service.py)"]
+        end
+
+        subgraph UtilsPkg ["app/Utils"]
+            U_Alpha["Alpha158Extractor"]
+            U_Meta["MetaLabelingFilter"]
+            U_Store["DocumentStore"]
         end
 
         subgraph MigrationsPkg ["database/migrations"]
-            Migrations["0001_initial to 0003_chatquery"]
+            Mig01["0001_initial.py"]
+            Mig02["0002_portfolio_models.py"]
+            Mig03["0003_chatquery.py"]
+        end
+
+        subgraph ViewsPkg ["resources/views (core/templates/)"]
+            V_Layouts["/layouts (base.html)"]
+            V_Home["/home (home.html)"]
+            V_Port["/portfolio (portfolio.html)"]
+            V_Anal["/analytics (analytics.html)"]
+            V_News["/newsfeed (newsfeed.html)"]
+            V_Sett["/settings (settings.html)"]
         end
     end
 
-    subgraph DatabaseTier ["Relational Database"]
+    subgraph DataTier ["Persistence Tier"]
+        ORM["Django/models.Model\n(ActiveRecord ORM)"]
         DB[("SQLite 3\n(db.sqlite3)")]
     end
 
-    ClientLayer <-->|"HTTP Requests / Responses"| RoutesPkg
-    RoutesPkg --> ControllersPkg
-    ControllersPkg -.->|"Dependency"| ServicesPkg
-    ControllersPkg -.->|"Queries ORM"| ModelsPkg
-    ControllersPkg -->|"Renders View"| TemplatesPkg
-    ServicesPkg -.->|"Fetches Corpus / Features"| ModelsPkg
-    ModelsPkg <-->|"Django ORM SQL"| DB
+    Desktop -->|"Requests HTTP"| WebRoutes
+    WebRoutes -->|"Response HTML/CSS/JS"| Desktop
+    Mobile -->|"Requests HTTP / REST"| ApiRoutes
+    ApiRoutes -->|"Response JSON"| Mobile
+
+    WebRoutes <--> MiddlewarePkg
+    WebRoutes --> WebControllers
+    ApiRoutes --> ApiControllers
+
+    PortfolioController -.->|"Dependency"| M_Port
+    PortfolioController -.->|"Dependency"| M_Asset
+    AnalyticsController -.->|"Dependency"| M_Pred
+    NewsfeedController -.->|"Dependency"| M_News
+    ChatApiController -.->|"Dependency"| M_Chat
+    HistoryApiController -.->|"Dependency"| M_Pred
+
+    ChatApiController -.->|"Dependency"| S_RAG
+    AnalyticsController -.->|"Dependency"| S_ML
+    NewsfeedController -.->|"Dependency"| S_Sent
+    PortfolioController -.->|"Dependency"| S_Port
+
+    S_RAG -.->|"Dependency"| U_Store
+    S_ML -.->|"Dependency"| U_Alpha
+    S_ML -.->|"Dependency"| U_Meta
+
+    ModelsPkg <--> ORM
+    ORM <-->|"SQL File I/O"| DB
+    ControllersPkg -->|"Renders"| ViewsPkg
 ```
 
-> **Editable Draw.io Diagram:** The native UML component diagram is available in the repository at [`docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio).
+#### 1.2.2. UML 2.5 Component Diagram (Formal Specification)
+Depicts decoupled software components, subsystem boundaries, interface contracts (lollipops and sockets), and assembly connectors:
+
+```mermaid
+flowchart LR
+    subgraph PresentationSubsystem ["&lt;&lt;subsystem&gt;&gt; Presentation &amp; Routing"]
+        WebRouter["&lt;&lt;component&gt;&gt;\nWebRouter &amp; Middleware"]
+        WebCtrl["&lt;&lt;component&gt;&gt;\nWebViewController"]
+        ApiCtrl["&lt;&lt;component&gt;&gt;\nRestApiController"]
+    end
+
+    subgraph CoreServicesSubsystem ["&lt;&lt;subsystem&gt;&gt; Core Financial Services"]
+        RAGComp["&lt;&lt;component&gt;&gt;\nRAGQueryEngine"]
+        MLComp["&lt;&lt;component&gt;&gt;\nStockPredictorEngine"]
+        SentComp["&lt;&lt;component&gt;&gt;\nFinBERTSentimentAnalyzer"]
+        PortComp["&lt;&lt;component&gt;&gt;\nPortfolioOptimizer"]
+    end
+
+    subgraph PersistenceSubsystem ["&lt;&lt;subsystem&gt;&gt; Data Access &amp; Persistence"]
+        ORMComp["&lt;&lt;component&gt;&gt;\nDjangoORMRepository"]
+        DBFile["&lt;&lt;artifact&gt;&gt;\ndb.sqlite3"]
+        ModelFile["&lt;&lt;artifact&gt;&gt;\nlightgbm_model.pkl"]
+    end
+
+    WebRouter -->|"&lt;&lt;delegate&gt;&gt;"| WebCtrl
+    WebRouter -->|"&lt;&lt;delegate&gt;&gt;"| ApiCtrl
+
+    ApiCtrl -->|"&lt;&lt;use&gt;&gt; IRAGService"| RAGComp
+    WebCtrl -->|"&lt;&lt;use&gt;&gt; IPredictionService"| MLComp
+    WebCtrl -->|"&lt;&lt;use&gt;&gt; ISentimentService"| SentComp
+    WebCtrl -->|"&lt;&lt;use&gt;&gt; IPortfolioOptimizer"| PortComp
+
+    RAGComp -->|"&lt;&lt;use&gt;&gt; IDataRepository"| ORMComp
+    MLComp -->|"&lt;&lt;use&gt;&gt; IDataRepository"| ORMComp
+    SentComp -->|"&lt;&lt;use&gt;&gt; IDataRepository"| ORMComp
+    PortComp -->|"&lt;&lt;use&gt;&gt; IDataRepository"| ORMComp
+
+    ORMComp -->|"&lt;&lt;manifests&gt;&gt;"| DBFile
+    MLComp -.->|"&lt;&lt;loads&gt;&gt;"| ModelFile
+```
+
+#### Draw.io Native Deliverables:
+The native, fully editable Draw.io files are available in the repository at:
+* **Architecture Diagram (Layers & Packages):** [`docs/diagrams/Deliverable3_Architecture_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Architecture_Diagram.drawio)
+* **UML 2.5 Component Diagram (Formal Specification):** [`docs/diagrams/Deliverable3_Component_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Component_Diagram.drawio)
+* **Combined Multi-Page Diagram:** [`docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio`](https://github.com/JerFGa/p1/blob/development/docs/diagrams/Deliverable3_Architecture_Component_Diagram.drawio)
 
 ---
 
