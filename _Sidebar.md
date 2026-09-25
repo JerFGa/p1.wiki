@@ -12,8 +12,9 @@
 
 #### Architecture & Models
 * **[Deployment Diagram](Deliverable-3-MVP#11-deployment-diagram)**
-* **[Component Diagram](Deliverable-3-MVP#12-component-diagram)**
-* **[Relational Data Model (RDS)](Deliverable-3-MVP#13-data-model)**
+* **[Architecture Diagram](Deliverable-3-MVP#121-system-architecture-diagram-layers--packages)**
+* **[Component Diagram](Deliverable-3-MVP#122-uml-25-component-diagram-formal-specification)**
+* **[Relational Data Model (RDS)](Deliverable-3-MVP#13-data-model-relational-database---rds)**
 * **[Domain Model Diagram](Domain-Model-Diagram)**
 
 ---

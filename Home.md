@@ -11,8 +11,9 @@ This wiki serves as the central architectural, functional, and project managemen
 ### [Deliverable 3: MVP (Current Sprint)](Deliverable-3-MVP)
 * **Architecture & Data:**
   * [Deployment Diagram (UML)](Deliverable-3-MVP#11-deployment-diagram)
-  * [Component Diagram (UML)](Deliverable-3-MVP#12-component-diagram)
-  * [Relational Data Model (RDS)](Deliverable-3-MVP#13-data-model)
+  * [Architecture Diagram (Layers & Packages)](Deliverable-3-MVP#121-system-architecture-diagram-layers--packages)
+  * [Component Diagram (UML 2.5)](Deliverable-3-MVP#122-uml-25-component-diagram-formal-specification)
+  * [Relational Data Model (RDS)](Deliverable-3-MVP#13-data-model-relational-database---rds)
 * **Corporate Image:** Brand identity, slogan, color palette, and user interface showcases.
 * **Repository & Setup:** Instructions, dependencies, and execution guide.
 * **Usability & UX Acceptance Testing:** Detailed empirical evaluation with 2 end users (SUS Score: 90/100).
