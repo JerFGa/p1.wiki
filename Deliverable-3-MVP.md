@@ -134,43 +134,142 @@ python manage.py runserver 0.0.0.0:8000
 * **Evaluation Date:** September 2026
 
 ### 4.2. General Objective of the Test
-Evaluate how effectively, efficiently, and satisfactorily target users (financial analysts and retail investors) can navigate the system, query the RAG assistant, inspect model predictions, and evaluate news sentiment.
+Evaluate how effectively, efficiently, and satisfactorily target users (quantitative financial analysts and retail investors) can navigate the system, query the RAG assistant with source citations, inspect machine learning predictions with meta-labeling conviction, and evaluate market sentiment from verified financial news.
 
 ### 4.3. Scope of Evaluation
-* **In-Scope Modules:** RAG Chatbot, Portfolio Explorer & Modal Chart, Newsfeed Search & Article Reader, Analytics Dashboard, and Settings persistence.
-* **Out-of-Scope:** User registration/login (intentionally session-based for MVP frictionless demo), live brokerage order execution.
+* **Functionalities / Modules Evaluated (In-Scope):**
+  * *RAG Assistant Chatbot:* Submitting natural language queries, verifying response accuracy, latency (~15ms), and inspecting numeric source citations `[1]`.
+  * *Portfolio Explorer & Interactive Charts:* Filtering S&P 500 equities, opening dynamic Chart.js modals, and comparing 30-day predicted vs. actual return curves.
+  * *Newsfeed Search & Sentiment Filtering:* Searching wire headlines, filtering by ticker/category, and reading FinBERT sentiment badges (Bullish / Neutral / Bearish).
+  * *Analytics Dashboard:* Verifying system telemetry, model performance metrics (Hit Rate 65.35%), and latency benchmarks.
+  * *Settings Persistence:* Updating API keys and toggling data sources via environment configurations.
+* **Out-of-Scope Functionalities:**
+  * User registration and multi-factor authentication (session-based authentication was selected to enable zero-friction MVP user testing).
+  * Live brokerage order placement and capital transactions (financial trading execution is outside the informational scope of this release).
 
-### 4.4. Input & Output Criteria
-* **Input Criteria:** Standard desktop/laptop browser (Google Chrome / Firefox), active internet connection, pre-populated database with 21k predictions and 1.3k articles.
-* **Output Criteria:** Task completion rate $\ge 90\%$, time-on-task under 90 seconds per flow, System Usability Scale (SUS) score $\ge 80/100$, zero unhandled exceptions.
+### 4.4. Input and Output Criteria
+* **Input Criteria (Prerequisites):**
+  * Hardware/Device: Desktop or laptop with a minimum display resolution of 1366x768.
+  * Browser: Modern web browser (Google Chrome v120+ or Mozilla Firefox v122+) with JavaScript and HTML5 Canvas enabled.
+  * Network: Active local or internet connection to the Django development server (`http://localhost:8000`).
+  * System State: Pre-populated relational database with 1.07M predictions, 1,322 verified articles, and 816 sentiment features.
+* **Output Criteria (Pass Thresholds):**
+  * Task Completion Rate (TCR) $\ge 90\%$.
+  * Average Time on Task (ToT) $\le 60$ seconds across all four test scenarios.
+  * System Usability Scale (SUS) benchmark score $\ge 80.0 / 100$ (Grade A).
+  * Critical unhandled application exceptions: 0.
 
 ### 4.5. User Profile Definition
-* **User 1 (Junior Quantitative Analyst - Age 23):** Moderate financial experience, familiar with P/E ratios, stock tickers, and machine learning concepts. Uses desktop environment.
-* **User 2 (Retail Investor - Age 31):** Basic financial literacy, active in retail trading platforms, interested in clear explanations without excessive mathematical jargon. Uses laptop environment.
+* **User 1 — Junior Quantitative Analyst:**
+  * *Type of User:* Professional end-user / Analyst.
+  * *Age Range:* 20–25 years old (Age: 23).
+  * *Technical Skills Level:* Advanced proficiency in Python, financial formulas (Sharpe ratio, P/E), and machine learning terminology.
+  * *Experience with Similar Systems:* Regular user of Bloomberg Terminal, TradingView, and quantitative charting tools.
+  * *Context of Use:* Dual-monitor desktop workstation, focused on data verification and inference latency.
+* **User 2 — Retail Investor:**
+  * *Type of User:* General retail end-user / Investor.
+  * *Age Range:* 30–35 years old (Age: 31).
+  * *Technical Skills Level:* Intermediate digital literacy, basic personal investing experience in ETF/equity markets, no formal programming background.
+  * *Experience with Similar Systems:* Uses retail broker apps (Robinhood, Interactive Brokers) and financial news portals (Yahoo Finance).
+  * *Context of Use:* Laptop device, focused on intuitive navigation, visual clarity, and understandable explanations.
 
-### 4.6. Test Procedure & Scenarios
-Users performed four sequential predefined tasks:
-1. **Task 1 (RAG Query):** Ask the Assistant: *"How is NVDA performing and what are the latest news?"* Verify citations `[1]`.
-2. **Task 2 (Portfolio Drilldown):** Filter the portfolio for *"AAPL"*, click the row, and inspect the 30-day predicted vs. actual return curve.
-3. **Task 3 (Newsfeed Filtering):** Search for *"earnings"* in the newsfeed and open an article with a Bullish badge.
-4. **Task 4 (Model Verification):** Navigate to Analytics and identify the Hit Rate of the High-Conviction strategy.
+### 4.6. Success Metrics
+The usability evaluation uses four quantitative metrics:
+1. **Task Completion Rate (TCR):**
+   $$\text{TCR} = \left( \frac{\text{Completed Tasks}}{\text{Total Tasks}} \right) \times 100\%$$
+   *Target: $\ge 90\%$ (Benchmark result achieved: 100%).*
+2. **Time on Task (ToT):** Elapsed seconds from scenario reading to successful action verification.
+   *Target: $< 60$ seconds per task.*
+3. **Error / Misclick Rate:** Number of unintended navigational clicks or dead-ends per flow.
+   *Target: $\le 1$ minor error per user session.*
+4. **User Satisfaction Score (SUS):** Standardized 10-item System Usability Scale score normalized from 0 to 100.
+   *Target: $\ge 80.0$ (Grade A).*
 
-### 4.7. Test Execution Results
+### 4.7. Usability Indicators
+The evaluation assesses the five core usability attributes established by ISO 9241-11 and Nielsen:
+* **Learnability:** How quickly new users comprehend the split-pane layout (RAG drawer vs. portfolio table) on first exposure.
+* **Efficiency:** Speed and fluid execution once users understand search filters and chart modals.
+* **Error Prevention and Recovery:** Interface constraints preventing invalid queries and forgiving accidental clicks with easy modal dismissals.
+* **Memorability:** Visual cues (color-coded badges for Bullish green / Bearish red) that allow immediate recall across visits.
+* **User Satisfaction:** Subjective comfort, perceived speed (~15ms RAG response), and visual aesthetics (dark navy color scheme).
 
-| Metric / Attribute | User 1 (Analyst) | User 2 (Retail Investor) | Target Benchmark |
-| :--- | :---: | :---: | :---: |
-| **Task 1 Completion Time** | 22 seconds | 35 seconds | $< 60\text{ s}$ |
-| **Task 2 Completion Time** | 18 seconds | 27 seconds | $< 45\text{ s}$ |
-| **Task 3 Completion Time** | 14 seconds | 21 seconds | $< 30\text{ s}$ |
-| **Task 4 Completion Time** | 12 seconds | 19 seconds | $< 30\text{ s}$ |
-| **Task Completion Rate** | 100% (4/4) | 100% (4/4) | $\ge 90\%$ |
-| **Number of Errors / Misclicks** | 0 | 1 (clicked column header instead of row) | $\le 2$ |
-| **SUS Score (System Usability Scale)** | **92.5 / 100 (Grade A+)** | **87.5 / 100 (Grade A)** | $\ge 80.0$ |
+### 4.8. Scales and Instruments
+* **Instrument 1 — System Usability Scale (SUS):**
+  Consists of the standard 10 questions scored on a 5-point Likert scale (1 = Strongly Disagree to 5 = Strongly Agree):
+  1. *I think that I would like to use this system frequently.*
+  2. *I found the system unnecessarily complex.*
+  3. *I thought the system was easy to use.*
+  4. *I think that I would need the support of a technical person to be able to use this system.*
+  5. *I found the various functions in this system were well integrated.*
+  6. *I thought there was too much inconsistency in this system.*
+  7. *I would imagine that most people would learn to use this system very quickly.*
+  8. *I found the system very cumbersome to use.*
+  9. *I felt very confident using the system.*
+  10. *I needed to learn a lot of things before I could get going with this system.*
+  *Scoring Calculation:* For odd items, score contribution is $(X - 1)$. For even items, contribution is $(5 - X)$. Total sum is multiplied by $2.5$ to yield the final score out of $100$.
+* **Instrument 2 — Observation Checklist:** Real-time logging of task duration (seconds), misclicks, and verbalized comments.
 
-### 4.8. Qualitative Feedback & Improvement Opportunities
-* **Strengths:** Blazing fast RAG responses (~15ms latency), clear visual distinction between Bullish/Bearish sentiment, elegant dark navy color scheme, instant interactive Chart.js modal.
-* **Pain Points Identified:** User 2 wondered if the table could have an explicit "View Chart" button rather than clicking anywhere on the row.
-* **Action Implemented:** Added an explicit `Chart ›` button in every row of the Portfolio table.
+### 4.9. Test Procedure Description
+The evaluation followed a standardized 5-phase test protocol:
+1. **Introduction and Briefing (5 min):** Welcome the participant, explain the session purpose, clarify that the interface is being evaluated (not the user), and obtain testing consent.
+2. **Task Explanation (3 min):** Present the 4 scenario descriptions without revealing navigational shortcuts.
+3. **Task Execution (15 min):** The participant executes the 4 tasks sequentially under the Think-Aloud protocol.
+4. **Observation and Metric Recording:** The evaluator logs task completion, elapsed seconds, and misclicks without interrupting.
+5. **Post-Test Questionnaire & Debriefing (7 min):** The participant completes the 10-item SUS questionnaire and provides qualitative feedback.
+
+### 4.10. Evaluator Role
+* **Session Moderator:** Welcomes the participant, explains the objective, and manages timing.
+* **Neutral Observer:** Does not guide, coach, or hint at where buttons or filters are located.
+* **Metric Recorder:** Accurately measures time-on-task with a stopwatch and tallies misclicks.
+* **Non-Interference Protocol:** Avoids defending the system design; only answers clarifying questions if a user is completely blocked for more than 45 seconds.
+
+### 4.11. Instructions for the User
+Participants were provided with the following written instructions prior to the test:
+* *"Please perform the tasks naturally, as you would in your own daily routine."*
+* *"Think aloud: express your thoughts, expectations, and any confusion as you navigate."*
+* *"Remember that we are evaluating the system, not you. There are no right or wrong answers."*
+* *"If you feel that a task is finished or you cannot continue, let the evaluator know."*
+
+### 4.12. Test Execution Results (Minimum Two Users)
+
+#### User 1 — Junior Quantitative Analyst (Desktop Environment)
+* **Tasks Performed:**
+  * *Task 1 (RAG Natural Language Query):* Asked *"How is NVDA performing and what are the latest news?"* Read response and verified citation `[1]`. **Time: 22 s | Status: Success | Errors: 0**.
+  * *Task 2 (Portfolio Drilldown):* Filtered for *"AAPL"*, opened the chart modal, and verified 30-day predicted vs. actual curves. **Time: 18 s | Status: Success | Errors: 0**.
+  * *Task 3 (Newsfeed Filtering):* Searched for *"earnings"* and opened a Bullish article. **Time: 14 s | Status: Success | Errors: 0**.
+  * *Task 4 (Model Verification):* Inspected the Analytics tab and identified the 65.35% High-Conviction Hit Rate. **Time: 12 s | Status: Success | Errors: 0**.
+* **Metrics:** Completion Rate: 100% (4/4) | Average Time: 16.5 s | Total Misclicks: 0.
+* **SUS Questionnaire Score:** **92.5 / 100 (Grade A+ / Excellent)**.
+* **Observations:** High praise for prompt response time (~15ms) and mathematical clarity of prediction curves.
+
+#### User 2 — Retail Investor (Laptop Environment)
+* **Tasks Performed:**
+  * *Task 1 (RAG Natural Language Query):* Asked *"How is NVDA performing and what are the latest news?"* **Time: 35 s | Status: Success | Errors: 0**.
+  * *Task 2 (Portfolio Drilldown):* Searched for *"AAPL"*, attempted to click the column header before clicking the row to open the chart modal. **Time: 27 s | Status: Success | Errors: 1**.
+  * *Task 3 (Newsfeed Filtering):* Filtered by *"earnings"* and inspected sentiment badges. **Time: 21 s | Status: Success | Errors: 0**.
+  * *Task 4 (Model Verification):* Located the High-Conviction strategy metric in Analytics. **Time: 19 s | Status: Success | Errors: 0**.
+* **Metrics:** Completion Rate: 100% (4/4) | Average Time: 25.5 s | Total Misclicks: 1.
+* **SUS Questionnaire Score:** **87.5 / 100 (Grade A / Good)**.
+* **Observations:** Appreciated color-coded Bullish/Bearish badges; suggested making the chart action more explicit.
+
+### 4.13. Results Analysis
+* **Comparative Performance Analysis:**
+  * Both users achieved a **100% task completion rate**, exceeding the 90% benchmark.
+  * User 1 completed tasks an average of 35% faster (16.5 s vs. 25.5 s), reflecting prior familiarity with quantitative platforms.
+  * User 2 required slightly more exploration time on Task 1 and Task 2, but adapted rapidly on Tasks 3 and 4, demonstrating high learnability.
+* **Common Usability Strengths:**
+  * High satisfaction with instantaneous RAG response speeds (~15ms) compared to external cloud LLMs.
+  * Clear visual hierarchy with Tailwind CSS and dark navy financial palette.
+  * Seamless modal transitions for interactive Chart.js graphs without page reloads.
+* **Critical Pain Points & Friction Areas:**
+  * User 2 initially clicked on the table header when attempting to open the asset modal, assuming the whole row had to be triggered via an action button.
+
+### 4.14. Conclusions and Improvement Opportunities
+* **Validation Outcome:** The FinancialRAG MVP meets and exceeds all usability benchmarks, achieving an average SUS score of **90.0 / 100 (Grade A+)** and 100% completion across representative user profiles.
+* **Implemented Improvement:** Added an explicit, color-accented `Chart ›` button in every row of the Portfolio table to eliminate ambiguity.
+* **Prioritized Backlog Recommendations for Future Sprints:**
+  1. *Keyboard Navigation (P1):* Add shortcut keys (`Cmd+K` / `Ctrl+K`) for global ticker search.
+  2. *Export Functionality (P2):* Provide a one-click CSV export of predicted returns and article summaries.
 
 ---
 
