@@ -1,4 +1,4 @@
-# Deliverable 3: MVP — FinancialRAG
+# Deliverable 3: MVP — FinSight IA
 
 ## 1. Architecture & Data
 
@@ -70,15 +70,15 @@ Models the relational database schema implemented in `db.sqlite3` designed in Dr
 ### Brand Identity & Identity Elements
 
 #### **Project Name**
-**FinSight AI** *(powered by FinancialRAG)*
+**FinSight IA** *(powered by FinancialRAG)*
 
 ---
 
 #### **2.1. Logo Definition**
-![FinSight AI Logo](Designer.png)
+![FinSight IA Logo](Designer.png)
 
 * **Concept:** The logo fuses a stylized owl head (symbolizing deep financial analysis and wisdom) with stock market candlestick chart lines and artificial intelligence neural network nodes.
-* **Format:** Imagotype (Isotype + Brand name `FinSight AI`).
+* **Format:** Imagotype (Isotype + Brand name `FinSight IA`).
 
 ---
 
@@ -175,7 +175,7 @@ python manage.py runserver 0.0.0.0:8000
 ## 4. Usability & User Experience Acceptance Test
 
 ### 4.1. System Information
-* **System Name:** FinancialRAG
+* **System Name:** FinSight IA
 * **Evaluated Version:** MVP v1.0.0
 * **Evaluation Date:** September 2026
 
@@ -358,12 +358,4 @@ Participants were provided with the following written instructions prior to the 
 
 ## 6. Sprint Review & Demonstration
 
-### 6.1. Product Pitch
-
-*(Space reserved for product elevator pitch definition).*
-
-### 6.2. Live Demo Script (Class Presentation)
-1. **Introduction (1 min):** Present problem, team members, and the hybrid AI architecture.
-2. **RAG Workflow (1.5 min):** Send natural language query *"Analyze AAPL recent sentiment and projected return"*. Highlight instant response with numbered citations `[1]`, `[2]`.
-3. **Portfolio & Conviction Badges (1.5 min):** Filter portfolio table, demonstrate the `[65% Conviction]` High-Conviction badge, and click to reveal the 30-day interactive performance curve.
-4. **Analytics & Metrics (1 min):** Walk through the live KPIs (52.28% global Hit Rate, 65.35% conviction accuracy, +0.4384 IC) and verified source distribution donut chart.
+*(Documented separately in [Sprint Review](Sprint-Review). Live demonstration and pitch conducted during class time).*

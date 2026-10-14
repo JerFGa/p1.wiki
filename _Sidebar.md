@@ -6,6 +6,7 @@
 
 #### Deliverables
 * **[Deliverable 3: MVP](Deliverable-3-MVP)**
+* **[Sprint Review (Live Demo)](Sprint-Review)**
 * **[Deliverable 2](Derivable2)**
 
 ---
