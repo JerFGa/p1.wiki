@@ -1,5 +1,8 @@
 # Deliverable 3: MVP
 
+> [!NOTE]
+> The comprehensive official deliverable with Architecture, Usability Tests, Project Management, and Demo is available at: **[Deliverable 3: MVP](Deliverable-3-MVP)**.
+
 ---
 
 ## 2. Corporate Image
